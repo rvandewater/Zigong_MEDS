@@ -344,8 +344,12 @@ to build a privacy-masked code catalog of the output.
     admission. `MEDS_BIRTH` ([`meds.birth_code`](https://github.com/Medical-Event-Data-Standard/meds)) is
     placed `Age` years of 365.25 days before the admission anchor, as the HiRID ETL does, so the age at any
     event can be computed from it. Because `Age` is whole years, the true birth can be up to a year later.
-    Ages above 89 were replaced by random values from 90 to 120 for deidentification, so those 130 births
-    are random too. The two subjects without an `Age` have no `MEDS_BIRTH`. On the 1970 pseudotime axis the
+    Ages above 89 were replaced by random values from 90 to 120 for deidentification
+    ([PhysioNet page](https://physionet.org/content/icu-infection-zigong-fourth/1.1/), Methods), so those 130
+    births are random too. That is 4.7% of the 2,788 subjects with an age, so **the top of any age
+    statistic is made up**: in `AGE_AT_ADMISSION`, in ages computed from `MEDS_BIRTH`, and in
+    `meds_summary_stats`'s `per_subject.age_years`, treat percentiles from about p95 up, the mean and the
+    standard deviation as unreliable, and read 90 or older as only "over 89". The two subjects without an `Age` have no `MEDS_BIRTH`. On the 1970 pseudotime axis the
     births fall around 1900: only their distance to the other events is meaningful.
 - **Line and tube columns** (`CVC`, `PICC`, `Gastric_tube`, …) hold the length in cm, used as the
     `numeric_value`, or a status such as "removed" kept as text. The numeric values of `Endotracheal_intubation`
