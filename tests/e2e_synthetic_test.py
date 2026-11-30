@@ -344,6 +344,16 @@ def test_baseline_and_admission(data: pl.DataFrame):
     assert "SEX//Female" in data["code"].to_list()
 
 
+def test_birth_is_admission_minus_age(data: pl.DataFrame):
+    # The release has no birth date. MEDS_BIRTH is placed `Age` years before the admission anchor, so the
+    # age at any event can be read off it; a subject without an age (102) has no birth.
+    birth = events(data, "MEDS_BIRTH")
+    assert birth["subject_id"].to_list() == [101, 103]
+    admission = pl.datetime(1970, 1, 1)
+    years = birth.select(((admission - pl.col("time")).dt.total_days() / 365.25).alias("y"))["y"].to_list()
+    assert years == pytest.approx([70, 45], abs=0.01)
+
+
 def test_drugs_and_diagnoses(data: pl.DataFrame):
     rx = events(data, "MEDICATION//Vancomycin")
     assert times(rx) == ["1970-01-01 03:00:00"]
@@ -436,7 +446,7 @@ def test_code_metadata(cohort: Path, data: pl.DataFrame):
 
     by_code = {r["code"]: r for r in codes.iter_rows(named=True)}
     # Fixed codes are described too, through the no-op subject-id guard.
-    for code in ("HOSPITAL_ADMISSION", "ICU_DISCHARGE", "HOSPITAL_DISCHARGE", "MEDS_DEATH"):
+    for code in ("HOSPITAL_ADMISSION", "ICU_DISCHARGE", "HOSPITAL_DISCHARGE", "MEDS_DEATH", "MEDS_BIRTH"):
         assert by_code[code]["description"], code
     assert by_code["SEX//Female"]["description"] == "Sex: Female (dtBaseline.SEX)"
     assert by_code["LAB//Urine//PRO//UNK"]["description"] == (

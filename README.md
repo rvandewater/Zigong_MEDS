@@ -115,15 +115,15 @@ claiming a real calendar date. Each patient has exactly one admission, so offset
 
 ## Events
 
-| Table            | Event codes                                                                                                                                       | Notes                                                                                                                                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dtBaseline`     | `HOSPITAL_ADMISSION`, `AGE_AT_ADMISSION`, `SEX//…`, `ADMISSION_DEPARTMENT//…`, `INFECTION_SITE//…`, `ICU_DISCHARGE`, `HOSPITAL_DISCHARGE`         | Age is the `numeric_value`.                                                                                                                                                                                |
-| `dtTransfer`     | `TRANSFER_TO//{dept}`, `TRANSFER_FROM//{dept}`                                                                                                    | The reason is kept in `transfer_reason`. See [#3](https://github.com/rvandewater/ZIGONG_MEDS/issues/3).                                                                                                    |
-| `dtICD`          | `DIAGNOSIS//ICD//{code}`                                                                                                                          | Placed at hospital discharge. The clinician's description is the `text_value`; `diagnosis_sequence` and `discharge_diagnosis_status` are kept.                                                             |
-| `dtLab`          | `LAB//{category}//{item}//{unit}`                                                                                                                 | A missing unit becomes `UNK`. `reference_range` is kept.                                                                                                                                                   |
-| `dtDrugs`        | `MEDICATION//{drug}`                                                                                                                              | Prescription time. `Formula` is the `text_value`.                                                                                                                                                          |
-| `dtNursingChart` | `NURSING//{MEASUREMENT}` (vitals, ventilation, consciousness, GCS components, lines and tubes, risk and pain scores, intake and output, notes, …) | One code per charted column. Vital signs have a unit in `codes.parquet` (see [Units](#units)). GCS components carry the score as the `numeric_value` and the charted label as text.                        |
-| `dtOutCome`      | `MEDS_DEATH`, `FOLLOW_UP_VITAL_STATUS//…`, `SF36//{ITEM}//{answer}`, `DISCHARGE_DEPARTMENT//…`                                                    | Deaths before hospital discharge are moved to discharge with the `text_value` `MOVED_TO_HOSPITAL_DISCHARGE`. Follow-up events are placed at `Follow_Date`; the discharge department at hospital discharge. |
+| Table            | Event codes                                                                                                                                             | Notes                                                                                                                                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dtBaseline`     | `HOSPITAL_ADMISSION`, `AGE_AT_ADMISSION`, `MEDS_BIRTH`, `SEX//…`, `ADMISSION_DEPARTMENT//…`, `INFECTION_SITE//…`, `ICU_DISCHARGE`, `HOSPITAL_DISCHARGE` | Age is the `numeric_value`; `MEDS_BIRTH` is admission minus age.                                                                                                                                           |
+| `dtTransfer`     | `TRANSFER_TO//{dept}`, `TRANSFER_FROM//{dept}`                                                                                                          | The reason is kept in `transfer_reason`. See [#3](https://github.com/rvandewater/ZIGONG_MEDS/issues/3).                                                                                                    |
+| `dtICD`          | `DIAGNOSIS//ICD//{code}`                                                                                                                                | Placed at hospital discharge. The clinician's description is the `text_value`; `diagnosis_sequence` and `discharge_diagnosis_status` are kept.                                                             |
+| `dtLab`          | `LAB//{category}//{item}//{unit}`                                                                                                                       | A missing unit becomes `UNK`. `reference_range` is kept.                                                                                                                                                   |
+| `dtDrugs`        | `MEDICATION//{drug}`                                                                                                                                    | Prescription time. `Formula` is the `text_value`.                                                                                                                                                          |
+| `dtNursingChart` | `NURSING//{MEASUREMENT}` (vitals, ventilation, consciousness, GCS components, lines and tubes, risk and pain scores, intake and output, notes, …)       | One code per charted column. Vital signs have a unit in `codes.parquet` (see [Units](#units)). GCS components carry the score as the `numeric_value` and the charted label as text.                        |
+| `dtOutCome`      | `MEDS_DEATH`, `FOLLOW_UP_VITAL_STATUS//…`, `SF36//{ITEM}//{answer}`, `DISCHARGE_DEPARTMENT//…`                                                          | Deaths before hospital discharge are moved to discharge with the `text_value` `MOVED_TO_HOSPITAL_DISCHARGE`. Follow-up events are placed at `Follow_Date`; the discharge department at hospital discharge. |
 
 Every event linked to a stay carries `hadm_id` (`INP_NO`). The R-written CSVs encode missing
 values as the string `NA` or a quoted empty string; both are treated as missing, as are text entries with
@@ -340,6 +340,17 @@ to build a privacy-masked code catalog of the output.
         in-hospital.
     - Prescriptions are not bounded by discharge. 479 decedents still have prescriptions timed after
         `MEDS_DEATH`, typically about 2 h after and for 9 of them more than 24 h after.
+- **Pseudo date of birth.** The release has no birth date, only `dtBaseline.Age` in whole years at
+    admission. `MEDS_BIRTH` ([`meds.birth_code`](https://github.com/Medical-Event-Data-Standard/meds)) is
+    placed `Age` years of 365.25 days before the admission anchor, as the HiRID ETL does, so the age at any
+    event can be computed from it. Because `Age` is whole years, the true birth can be up to a year later.
+    Ages above 89 were replaced by random values from 90 to 120 for deidentification
+    ([PhysioNet page](https://physionet.org/content/icu-infection-zigong-fourth/1.1/), Methods), so those 130
+    births are random too. That is 4.7% of the 2,788 subjects with an age, so **the top of any age
+    statistic is made up**: in `AGE_AT_ADMISSION`, in ages computed from `MEDS_BIRTH`, and in
+    `meds_summary_stats`'s `per_subject.age_years`, treat percentiles from about p95 up, the mean and the
+    standard deviation as unreliable, and read 90 or older as only "over 89". The two subjects without an `Age` have no `MEDS_BIRTH`. On the 1970 pseudotime axis the
+    births fall around 1900: only their distance to the other events is meaningful.
 - **Line and tube columns** (`CVC`, `PICC`, `Gastric_tube`, …) hold the length in cm, used as the
     `numeric_value`, or a status such as "removed" kept as text. The numeric values of `Endotracheal_intubation`
     duplicate `Endotracheal_intubation_Depth`, so only its statuses are emitted.
@@ -426,6 +437,14 @@ when a pull request changes `src/` (the config or the suMEDS rules) without rege
 MEDS-Extract, suMEDS or polars upgrade can also move the output, so check it with `--compare`.
 
 ## Breaking changes
+
+### Unreleased
+
+- **New `MEDS_BIRTH` event per subject with an age, at the admission anchor minus `Age`** (see
+    [Data notes](#data-notes)). No existing code, value or time changes. Each such subject now has an event
+    decades before the admission, so anything that read a subject's first event, or the span from their first
+    to their last, as the stay must use `HOSPITAL_ADMISSION` instead. It lets age-based statistics and tasks,
+    such as `meds_summary_stats`'s `per_subject.age_years`, work on Zigong.
 
 ### 0.6.0 (2026-11-27)
 

@@ -1,8 +1,8 @@
 {
   "code_metadata": {
     "description_length": {
-      "mean": 84.2116,
-      "n": 5241,
+      "mean": 84.2123,
+      "n": 5242,
       "quantiles": {
         "p1": 64.0,
         "p25": 65.0,
@@ -10,14 +10,14 @@
         "p50": 69.0,
         "p75": 107.0,
         "p95": 134.0,
-        "p99": 160.6
+        "p99": 160.59
       },
-      "std": 26.8874
+      "std": 26.8849
     },
-    "n_codes": 5241,
+    "n_codes": 5242,
     "n_data_codes_missing_from_metadata": 0,
     "n_metadata_codes_absent_from_data": 262,
-    "n_with_description": 5241,
+    "n_with_description": 5242,
     "n_with_parent_codes": 3531,
     "ontology": {
       "by_vocabulary": {
@@ -65,13 +65,13 @@
         }
       },
       "coverage": {
-        "frac_measurements_mapped": 0.503937,
-        "frac_observed_codes_with_parents": 0.709179,
+        "frac_measurements_mapped": 0.503663,
+        "frac_observed_codes_with_parents": 0.709036,
         "n_measurements_mapped": 2588523,
-        "n_measurements_unmapped": 2548079,
-        "n_observed_codes": 4979,
+        "n_measurements_unmapped": 2550867,
+        "n_observed_codes": 4980,
         "n_observed_codes_with_parents": 3531,
-        "n_observed_codes_without_parents": 1448
+        "n_observed_codes_without_parents": 1449
       },
       "n_codes_in_multiple_vocabularies": 311,
       "n_codes_with_parents": 3531,
@@ -81,8 +81,8 @@
       "n_vocabularies": 4,
       "n_vocabularies_recognized": 1,
       "parents_per_code": {
-        "mean": 0.733066,
-        "n": 5241,
+        "mean": 0.732926,
+        "n": 5242,
         "quantiles": {
           "p1": 0.0,
           "p25": 0.0,
@@ -92,12 +92,12 @@
           "p95": 2.0,
           "p99": 2.0
         },
-        "std": 0.560731
+        "std": 0.560769
       },
       "present": true,
       "vocabularies_per_code": {
-        "mean": 0.733066,
-        "n": 5241,
+        "mean": 0.732926,
+        "n": 5242,
         "quantiles": {
           "p1": 0.0,
           "p25": 0.0,
@@ -107,80 +107,80 @@
           "p95": 2.0,
           "p99": 2.0
         },
-        "std": 0.560731
+        "std": 0.560769
       }
     },
     "present": true,
-    "vocabulary_digest": "sha256:bce49ce7b1bb7e4899039368667ca05c8f2985d3a8e0c95798e56baedd066fd2"
+    "vocabulary_digest": "sha256:6c329527c8157ae0f94e5749c7891e4698f33c8924f0a88489fc9f3b0f780357"
   },
   "codes": {
     "concentration": {
-      "frac_measurements_in_top_10": 0.443694,
-      "frac_measurements_in_top_100": 0.754223,
-      "frac_measurements_in_top_1000": 0.993881,
+      "frac_measurements_in_top_10": 0.443454,
+      "frac_measurements_in_top_100": 0.753814,
+      "frac_measurements_in_top_1000": 0.993869,
       "n_codes_covering_50pct": 14,
-      "n_codes_covering_90pct": 238,
-      "n_codes_covering_99pct": 819
+      "n_codes_covering_90pct": 239,
+      "n_codes_covering_99pct": 820
     },
     "digests": {
-      "alphabetical": "sha256:29cd1960ac5b57b168ccdbf66f3f6a23033d77d3c5f92049e4a2cdf869f84d97",
-      "by_measurement_frequency": "sha256:a4193c9a5be48c2eb9a90862c0491901017c01029249010265b0d85b715e56cd",
-      "by_subject_frequency": "sha256:de98f448c849397ab8f937cb633961fbefe2e32bbc0a4fc5e276ed1eac016d98",
+      "alphabetical": "sha256:bf274862684f1b2be6477236f991fb8d3da24e0c96c7c56a6367243cb76b6997",
+      "by_measurement_frequency": "sha256:884e5cd14556515a9711dea3e1bcebb1e0cf222977a3012e22da41c07291e6f0",
+      "by_subject_frequency": "sha256:2d376dfc48d0281728b188e5dbe25b1587682cdc9d78907bf8854facabd75a7a",
       "numeric_moments": {
         "digest": "sha256:284b42610699b4f53ae3343dfaa78cede74827c65a567a4c652f4380f306dc5f",
         "n_codes": 309
       },
       "thresholded": {
         "100": {
-          "alphabetical": "sha256:ae9ba7040dc78749d14fee1b44627d212bcf548a9d78106a525f914749970706",
-          "by_measurement_frequency": "sha256:afcc3954552e7b9a4205dbf641fec34df31b06a4cec335dc0c9f539679db62ad",
-          "by_subject_frequency": "sha256:9ee215df2a941d6a7b8cf5527d0415b169db2283a31c45de8597b78a5c6c6a3e",
-          "n_codes": 761
+          "alphabetical": "sha256:994518a5332f11c1df8ef786f552f4748320fb6ba93ce71471a3c306edebfcfb",
+          "by_measurement_frequency": "sha256:39eeaa9a4240864ab70e32218978a2565acfa56a44dc4368be66ef07a8ce5691",
+          "by_subject_frequency": "sha256:01092caaf3e4938c9f2040c272111f2f9622cb82f2a147867cce4d923dda0367",
+          "n_codes": 762
         },
         "1000": {
-          "alphabetical": "sha256:95b6ad51b0de70b67f3797bcb362ef72644f76fb90511ef0fc73f40c49fc5b4b",
-          "by_measurement_frequency": "sha256:aca4558e1b1cbae8c2ec3450bb91ae4c8fa8602e404bb34ab11c2b9bdc50be2d",
-          "by_subject_frequency": "sha256:979cf12fe22fddaa78ac8bda8e9fda5f76df07041c31f429dbcb2f0e63f1a28e",
-          "n_codes": 187
+          "alphabetical": "sha256:d82514fa86cc23978c8c4aecd59b2be39425a8f968853106b29e6b1e9ebcd6fb",
+          "by_measurement_frequency": "sha256:b70365724daa78adb1357be3a965d537e20574bb866cad7e5b9720cf429f8c04",
+          "by_subject_frequency": "sha256:8e431165d280915163b23d1a469095f129c9bfb203e39bb66240044043b46672",
+          "n_codes": 188
         },
         "20": {
-          "alphabetical": "sha256:36e56116942d1691bb92222f52b00b10c745d56d204d90976f4459445fc2b39b",
-          "by_measurement_frequency": "sha256:a39953c80aa7087ad59ef8d9c938f9cdb4150da23ce3f54b1be1b8ca15482b6e",
-          "by_subject_frequency": "sha256:19689ea86db526f832dbdaf3e851f239636d12f1d00563fa09ae8278302a1572",
-          "n_codes": 1326
+          "alphabetical": "sha256:6d25c0bcea1e67e8c457b2905979ff31603d40b04a8c2d6439ba2b13377456b0",
+          "by_measurement_frequency": "sha256:55042a555d2cf56ec4f2aff622ed166a0452e0f9e841e1948ebff82afa38be8c",
+          "by_subject_frequency": "sha256:dcb8eced57e827b5933f703589490f9eb319805c6df2e57ecbf61c1bc4f3aebe",
+          "n_codes": 1327
         }
       }
     },
     "n_codes_below_min_cell_size": 3653,
-    "n_unique_codes": 4979,
+    "n_unique_codes": 4980,
     "occurrence": {
       "n_measurements": {
-        "mean": 1031.65,
-        "n": 4979,
+        "mean": 1032.01,
+        "n": 4980,
         "quantiles": {
           "p1": 1.0,
           "p25": 1.0,
           "p5": 1.0,
           "p50": 3.0,
-          "p75": 36.0,
-          "p95": 2605.7,
-          "p99": 13989.6
+          "p75": 36.25,
+          "p95": 2621.55,
+          "p99": 13989.4
         },
-        "std": 11432.7
+        "std": 11431.6
       },
       "n_subjects": {
-        "mean": 122.112,
-        "n": 4979,
+        "mean": 122.647,
+        "n": 4980,
         "quantiles": {
           "p1": 1.0,
           "p25": 1.0,
           "p5": 1.0,
           "p50": 3.0,
           "p75": 24.0,
-          "p95": 628.8,
-          "p99": 2513.2
+          "p95": 645.0,
+          "p99": 2521.21
         },
-        "std": 403.76
+        "std": 405.483
       }
     }
   },
@@ -208,14 +208,14 @@
     ]
   },
   "counts": {
-    "n_events": 344458,
-    "n_measurements": 5136602,
+    "n_events": 347246,
+    "n_measurements": 5139390,
     "n_static_measurements": 0,
     "n_subjects": 2790,
-    "n_subjects_with_birth": 0,
+    "n_subjects_with_birth": 2788,
     "n_subjects_with_death": 1274,
     "n_subjects_with_static": 0,
-    "n_unique_codes": 4979,
+    "n_unique_codes": 4980,
     "numeric": {
       "mean": 122.181,
       "n_finite": 3690021,
@@ -233,9 +233,9 @@
     }
   },
   "dataset": {
-    "created_at": "2026-11-21T00:42:10.140906+00:00",
+    "created_at": "2026-11-30T22:56:56.379399+00:00",
     "dataset_name": "Zigong",
-    "dataset_version": "1.1:0.5.0",
+    "dataset_version": "1.1:0.6.0",
     "description_uri": "https://physionet.org/content/icu-infection-zigong-fourth/1.1/",
     "etl_name": "MEDS_transforms",
     "etl_version": "0.7.3",
@@ -255,10 +255,10 @@
     "sumeds_enrichment": {
       "athena": false,
       "coverage": {
-        "codes": 5241,
+        "codes": 5242,
         "described": [
-          5241,
-          5241
+          5242,
+          5242
         ],
         "with_parent_codes": [
           262,
@@ -266,7 +266,7 @@
         ]
       },
       "enriched": true,
-      "enriched_at": "2026-11-21T00:42:14Z",
+      "enriched_at": "2026-11-30T22:56:59Z",
       "ontology_source": "rvandewater/sumeds-ontologies@v0.2.0",
       "options": {
         "child_codes": false,
@@ -284,27 +284,27 @@
   },
   "dataset_digest": {
     "by_file": {
-      "data/held_out/0.parquet": "sha256:3f6c27082c35c9af433b5c0946fcbb71ceeebc0b1732a2f693d4a4fa9e30bd11",
-      "data/train/0.parquet": "sha256:8740f50904370ee6f8e802226aea481560df351e6c4b24afc463e49c5e2a9be6",
-      "data/train/1.parquet": "sha256:1b68850f5ba5a37d0477e2fee3715c3496709dadb7ddf821dfa1a6208fe6b9f2",
-      "data/train/2.parquet": "sha256:e31033fa7772b415cc81599931616c3446efb03783c8107f8667bb8b1c2d3ff3",
-      "data/tuning/0.parquet": "sha256:ca485ceb3d7aa767f376e86112578db0c8bf7862ea07ad31bb300ee1f2cacec3",
-      "metadata/codes.parquet": "sha256:72959052730164a0176f6a39e279b92d43aed86445a0aeb2c10e7ee1f76fe216",
-      "metadata/dataset.json": "sha256:7ee64006d34ce1aa873cdd8550b9b496a7ff5061b0e5fd310fc54289834ce76a",
+      "data/held_out/0.parquet": "sha256:154d8d7941b0d53ee211e220dee66d2551064597b24c5f49e758870c32e25565",
+      "data/train/0.parquet": "sha256:18bea81b86d99782181c607a5e314be5ae336666c71f4abc083095ea181c19fb",
+      "data/train/1.parquet": "sha256:9c58f4e927b166d972440442dc56c0257567635ce00bbcf84251b72b2020c308",
+      "data/train/2.parquet": "sha256:6c62f0cf500b81aeee92a0f3aa2ae6132a33233839e7f196df3daadc5a35af85",
+      "data/tuning/0.parquet": "sha256:3034791c3847a76e64d1998265ff5c281088225ce8ff8d28a5ed214aa4cd6db2",
+      "metadata/codes.parquet": "sha256:a241abf17c3235a44f119068aee2bc1b5fa4de6683cc2259ea7a4ceca8c1f335",
+      "metadata/dataset.json": "sha256:a332fdacb475ea1ebf9b47916bb1a7c3c7987de355aa33f713c363e658e89182",
       "metadata/subject_splits.parquet": "sha256:0d139e590aeae3704dc1a24a919a5c3a722de7292c8302e52f74e3d833f2b868"
     },
-    "code_metadata": "sha256:ae27491fbf34b99a1e59ffbc33838c99033f48b3d342155452087c6b9a515405",
-    "combined": "sha256:16560dda91b0190470eb83835b2a1f6b1f16945751783811e488a3746cc6d2b0",
+    "code_metadata": "sha256:79d08f8772e9616599924aabe000eb3b4cfa36039ab7d4fbcff3dbde6fb9d119",
+    "combined": "sha256:ec2e5400a3cb20e7281966b209af5a10c81d6a5e78bf1a14730b31a87865ca51",
     "data": {
-      "digest": "sha256:3591a828759d87e65bb8b36fb52353d967c93dcce90a2486cc7aef0b804c9276",
+      "digest": "sha256:419d610d4ad7006d72a5b56a5ee555bd77a4f883b0f02760a4a504c7c2a6f622",
       "n_files": 5
     },
-    "dataset_metadata": "sha256:3f0b25304f23c88240831236a21e3ce24b70ae873073fceb10e20588f1fbef9d",
+    "dataset_metadata": "sha256:8fd4a1bcae72df92806ea73baf021f3a3a2b93f8e61561ba3487118b56dfc4f6",
     "method": "files",
     "n_files": 8,
     "subject_splits": "sha256:65c49f0b02533da6c8895e8a8a02d5f01404cb0f2f0975dd944bd01efcb6c738"
   },
-  "extracted_at": "2026-11-21T00:42:16.127484",
+  "extracted_at": "2026-11-30T22:57:00.371828",
   "layout": {
     "code_metadata_columns": {
       "code": "String",
@@ -387,74 +387,74 @@
       "std": 88.7982
     },
     "n_events": {
-      "mean": 123.462,
+      "mean": 124.461,
       "n": 2790,
       "quantiles": {
-        "p1": 15.0,
-        "p25": 51.0,
-        "p5": 23.0,
-        "p50": 90.0,
-        "p75": 153.0,
-        "p95": 343.55,
-        "p99": 579.1
+        "p1": 16.0,
+        "p25": 52.0,
+        "p5": 24.0,
+        "p50": 91.0,
+        "p75": 154.0,
+        "p95": 344.55,
+        "p99": 580.1
       },
-      "std": 118.74
+      "std": 118.739
     },
     "n_measurements": {
-      "mean": 1841.08,
+      "mean": 1842.08,
       "n": 2790,
       "quantiles": {
-        "p1": 126.78,
-        "p25": 578.25,
-        "p5": 224.45,
-        "p50": 1056.0,
-        "p75": 2049.0,
-        "p95": 5738.5,
-        "p99": 13145.5
+        "p1": 127.78,
+        "p25": 579.25,
+        "p5": 225.45,
+        "p50": 1057.0,
+        "p75": 2050.0,
+        "p95": 5739.5,
+        "p99": 13146.5
       },
       "std": 2930.46
     },
     "n_unique_codes": {
-      "mean": 217.919,
+      "mean": 218.918,
       "n": 2790,
       "quantiles": {
-        "p1": 85.89,
-        "p25": 177.0,
-        "p5": 134.0,
-        "p50": 214.0,
-        "p75": 257.0,
-        "p95": 315.0,
-        "p99": 358.22
+        "p1": 86.89,
+        "p25": 178.0,
+        "p5": 135.0,
+        "p50": 215.0,
+        "p75": 258.0,
+        "p95": 316.0,
+        "p99": 359.22
       },
-      "std": 56.9809
+      "std": 56.9812
     },
     "span_days": {
-      "mean": 434.595,
+      "mean": 24743.0,
       "n": 2790,
       "quantiles": {
-        "p1": 1.00977,
-        "p25": 232.818,
-        "p5": 3.69243,
-        "p50": 432.432,
-        "p75": 673.083,
-        "p95": 902.47,
-        "p99": 926.333
+        "p1": 4191.61,
+        "p25": 20812.6,
+        "p5": 12369.2,
+        "p50": 25574.4,
+        "p75": 29074.3,
+        "p95": 32875.2,
+        "p99": 41687.5
       },
-      "std": 292.227
+      "std": 6720.13
     }
   },
   "splits": {
     "by_split": {
       "held_out": {
-        "n_measurements": 459868,
+        "n_measurements": 460147,
         "n_subjects": 279
       },
       "train": {
-        "n_measurements": 4095774,
+        "n_measurements": 4098004,
         "n_subjects": 2232
       },
       "tuning": {
-        "n_measurements": 580960,
+        "n_measurements": 581239,
         "n_subjects": 279
       }
     },
@@ -466,6 +466,166 @@
   "stats_schema_version": 2,
   "time": {
     "by_year": {
+      "1881": {
+        "n_measurements": 30,
+        "n_subjects": 30
+      },
+      "1882": {
+        "n_measurements": 50,
+        "n_subjects": 50
+      },
+      "1883": {
+        "n_measurements": 40,
+        "n_subjects": 40
+      },
+      "1884": {
+        "n_measurements": 63,
+        "n_subjects": 63
+      },
+      "1885": {
+        "n_measurements": 50,
+        "n_subjects": 50
+      },
+      "1886": {
+        "n_measurements": 60,
+        "n_subjects": 60
+      },
+      "1887": {
+        "n_measurements": 72,
+        "n_subjects": 72
+      },
+      "1888": {
+        "n_measurements": 61,
+        "n_subjects": 61
+      },
+      "1889": {
+        "n_measurements": 57,
+        "n_subjects": 57
+      },
+      "1890": {
+        "n_measurements": 76,
+        "n_subjects": 76
+      },
+      "1891": {
+        "n_measurements": 72,
+        "n_subjects": 72
+      },
+      "1892": {
+        "n_measurements": 64,
+        "n_subjects": 64
+      },
+      "1893": {
+        "n_measurements": 76,
+        "n_subjects": 76
+      },
+      "1894": {
+        "n_measurements": 68,
+        "n_subjects": 68
+      },
+      "1895": {
+        "n_measurements": 60,
+        "n_subjects": 60
+      },
+      "1896": {
+        "n_measurements": 76,
+        "n_subjects": 76
+      },
+      "1897": {
+        "n_measurements": 85,
+        "n_subjects": 85
+      },
+      "1898": {
+        "n_measurements": 76,
+        "n_subjects": 76
+      },
+      "1899": {
+        "n_measurements": 77,
+        "n_subjects": 77
+      },
+      "1900": {
+        "n_measurements": 73,
+        "n_subjects": 73
+      },
+      "1902": {
+        "n_measurements": 66,
+        "n_subjects": 66
+      },
+      "1903": {
+        "n_measurements": 77,
+        "n_subjects": 77
+      },
+      "1904": {
+        "n_measurements": 154,
+        "n_subjects": 154
+      },
+      "1906": {
+        "n_measurements": 57,
+        "n_subjects": 57
+      },
+      "1907": {
+        "n_measurements": 63,
+        "n_subjects": 63
+      },
+      "1908": {
+        "n_measurements": 100,
+        "n_subjects": 100
+      },
+      "1910": {
+        "n_measurements": 34,
+        "n_subjects": 34
+      },
+      "1912": {
+        "n_measurements": 52,
+        "n_subjects": 52
+      },
+      "1914": {
+        "n_measurements": 62,
+        "n_subjects": 62
+      },
+      "1915": {
+        "n_measurements": 59,
+        "n_subjects": 59
+      },
+      "1916": {
+        "n_measurements": 96,
+        "n_subjects": 96
+      },
+      "1918": {
+        "n_measurements": 45,
+        "n_subjects": 45
+      },
+      "1919": {
+        "n_measurements": 44,
+        "n_subjects": 44
+      },
+      "1920": {
+        "n_measurements": 69,
+        "n_subjects": 69
+      },
+      "1922": {
+        "n_measurements": 29,
+        "n_subjects": 29
+      },
+      "1924": {
+        "n_measurements": 52,
+        "n_subjects": 52
+      },
+      "1926": {
+        "n_measurements": 21,
+        "n_subjects": 21
+      },
+      "1928": {
+        "n_measurements": 26,
+        "n_subjects": 26
+      },
+      "1932": {
+        "n_measurements": 25,
+        "n_subjects": 25
+      },
+      "1936": {
+        "n_measurements": 22,
+        "n_subjects": 22
+      },
       "1969": {
         "n_measurements": 237218,
         "n_subjects": 2063
@@ -481,9 +641,13 @@
       "1972": {
         "n_measurements": 7725,
         "n_subjects": 571
+      },
+      "<suppressed>": {
+        "n_measurements": 349,
+        "n_years": 62
       }
     },
-    "n_measurements_with_time": 5136602,
-    "n_years_observed": 4
+    "n_measurements_with_time": 5139390,
+    "n_years_observed": 106
   }
 }
