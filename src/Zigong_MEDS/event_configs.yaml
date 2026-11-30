@@ -94,6 +94,17 @@ dtBaseline:
         # assigned a random number from 90 to 120 for the age variable." Only the unit is taken: UCUM
         # `a` (year), as MC-MED's AGE.
         unit: '"a"'
+  # The release has no birth date. MEDS_BIRTH is placed `Age` years before the admission anchor, as
+  # HiRID_MEDS does, so the age at any event can be read off it. `Age` is in whole years, so the birth
+  # can be up to a year early (a year is 365.25 days); ages above 89 are random (see AGE_AT_ADMISSION),
+  # and so are their births.
+  birth:
+    code: '"MEDS_BIRTH" if $Age::?float64 >= 0'
+    time: "(1970-01-01 @ 00:00) - $Age::?float64::years"
+    _metadata:
+      _self:
+        description: >-
+          "Birth (MEDS standard code; pseudo date: the admission anchor minus dtBaseline.Age years)"
   sex:
     code: f"SEX//{$SEX}"
     time: 1970-01-01 @ 00:00
