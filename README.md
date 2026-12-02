@@ -438,7 +438,7 @@ MEDS-Extract, suMEDS or polars upgrade can also move the output, so check it wit
 
 ## Breaking changes
 
-### Unreleased
+### 0.7.0 (2026-12-02)
 
 - **New `MEDS_BIRTH` event per subject with an age, at the admission anchor minus `Age`** (see
     [Data notes](#data-notes)). No existing code, value or time changes. Each such subject now has an event
