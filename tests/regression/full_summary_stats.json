@@ -1,7 +1,14 @@
 {
   "code_metadata": {
+    "dataset_parents": {
+      "n_codes_with_dataset_parents": 578,
+      "n_distinct_parents": 444,
+      "n_parent_links": 578,
+      "n_parents_absent_from_data": 262,
+      "present": true
+    },
     "description_length": {
-      "mean": 84.2123,
+      "mean": 84.21,
       "n": 5242,
       "quantiles": {
         "p1": 64.0,
@@ -12,7 +19,7 @@
         "p95": 134.0,
         "p99": 160.59
       },
-      "std": 26.8849
+      "std": 26.88
     },
     "n_codes": 5242,
     "n_data_codes_missing_from_metadata": 0,
@@ -21,33 +28,12 @@
     "n_with_parent_codes": 3531,
     "ontology": {
       "by_vocabulary": {
-        "DIAGNOSIS": {
-          "keys_digest": "sha256:969a581e57007a0dba2b31c28559b33c513d0c24b9a71e2e84ab195db8f65b19",
-          "n_child_codes": 316,
-          "n_distinct_keys": 182,
-          "n_measurements": 4140,
-          "n_subjects": 1976,
-          "recognized": false
-        },
         "ICD10CN": {
           "keys_digest": "sha256:5e6ecc18e181d9c1709376d7f3d84aa58a5c7ebf386fa3809496734eed25b02e",
           "n_child_codes": 3258,
           "n_distinct_keys": 3185,
           "n_measurements": 35263,
           "n_subjects": 2790,
-          "recognized": false
-        },
-        "LAB": {
-          "keys_digest": "sha256:4fa3a8797775fa9cef2309bd4f884daa0a63d66014a38a55b28e9243021e8a67",
-          "n_child_codes": 262,
-          "n_distinct_keys": 262,
-          "n_measurements": 1133758,
-          "n_subjects": 2773,
-          "numeric": {
-            "mean": 112.193,
-            "n_finite": 1127624,
-            "std": 611.826
-          },
           "recognized": false
         },
         "LOINC": {
@@ -65,23 +51,23 @@
         }
       },
       "coverage": {
-        "frac_measurements_mapped": 0.503663,
-        "frac_observed_codes_with_parents": 0.709036,
-        "n_measurements_mapped": 2588523,
-        "n_measurements_unmapped": 2550867,
+        "frac_measurements_mapped": 0.282995,
+        "frac_observed_codes_with_parents": 0.655422,
+        "n_measurements_mapped": 1454422,
+        "n_measurements_unmapped": 3684968,
         "n_observed_codes": 4980,
-        "n_observed_codes_with_parents": 3531,
-        "n_observed_codes_without_parents": 1449
+        "n_observed_codes_with_parents": 3264,
+        "n_observed_codes_without_parents": 1716
       },
-      "n_codes_in_multiple_vocabularies": 311,
-      "n_codes_with_parents": 3531,
-      "n_distinct_parents": 3635,
-      "n_parent_links": 3842,
+      "n_codes_in_multiple_vocabularies": 0,
+      "n_codes_with_parents": 3264,
+      "n_distinct_parents": 3191,
+      "n_parent_links": 3264,
       "n_parents_without_vocabulary": 0,
-      "n_vocabularies": 4,
+      "n_vocabularies": 2,
       "n_vocabularies_recognized": 1,
       "parents_per_code": {
-        "mean": 0.732926,
+        "mean": 0.6227,
         "n": 5242,
         "quantiles": {
           "p1": 0.0,
@@ -89,14 +75,14 @@
           "p5": 0.0,
           "p50": 1.0,
           "p75": 1.0,
-          "p95": 2.0,
-          "p99": 2.0
+          "p95": 1.0,
+          "p99": 1.0
         },
-        "std": 0.560769
+        "std": 0.4848
       },
       "present": true,
       "vocabularies_per_code": {
-        "mean": 0.732926,
+        "mean": 0.6227,
         "n": 5242,
         "quantiles": {
           "p1": 0.0,
@@ -104,10 +90,10 @@
           "p5": 0.0,
           "p50": 1.0,
           "p75": 1.0,
-          "p95": 2.0,
-          "p99": 2.0
+          "p95": 1.0,
+          "p99": 1.0
         },
-        "std": 0.560769
+        "std": 0.4848
       }
     },
     "present": true,
@@ -155,7 +141,7 @@
     "n_unique_codes": 4980,
     "occurrence": {
       "n_measurements": {
-        "mean": 1032.01,
+        "mean": 1030.0,
         "n": 4980,
         "quantiles": {
           "p1": 1.0,
@@ -166,10 +152,10 @@
           "p95": 2621.55,
           "p99": 13989.4
         },
-        "std": 11431.6
+        "std": 11430.0
       },
       "n_subjects": {
-        "mean": 122.647,
+        "mean": 122.6,
         "n": 4980,
         "quantiles": {
           "p1": 1.0,
@@ -180,7 +166,7 @@
           "p95": 645.0,
           "p99": 2521.21
         },
-        "std": 405.483
+        "std": 405.5
       }
     }
   },
@@ -233,9 +219,9 @@
     }
   },
   "dataset": {
-    "created_at": "2026-11-30T22:56:56.379399+00:00",
+    "created_at": "2026-12-02T22:06:38.601023+00:00",
     "dataset_name": "Zigong",
-    "dataset_version": "1.1:0.6.0",
+    "dataset_version": "1.1:0.7.0",
     "description_uri": "https://physionet.org/content/icu-infection-zigong-fourth/1.1/",
     "etl_name": "MEDS_transforms",
     "etl_version": "0.7.3",
@@ -266,7 +252,7 @@
         ]
       },
       "enriched": true,
-      "enriched_at": "2026-11-30T22:56:59Z",
+      "enriched_at": "2026-12-02T22:06:41Z",
       "ontology_source": "rvandewater/sumeds-ontologies@v0.2.0",
       "options": {
         "child_codes": false,
@@ -290,7 +276,7 @@
       "data/train/2.parquet": "sha256:6c62f0cf500b81aeee92a0f3aa2ae6132a33233839e7f196df3daadc5a35af85",
       "data/tuning/0.parquet": "sha256:3034791c3847a76e64d1998265ff5c281088225ce8ff8d28a5ed214aa4cd6db2",
       "metadata/codes.parquet": "sha256:a241abf17c3235a44f119068aee2bc1b5fa4de6683cc2259ea7a4ceca8c1f335",
-      "metadata/dataset.json": "sha256:a332fdacb475ea1ebf9b47916bb1a7c3c7987de355aa33f713c363e658e89182",
+      "metadata/dataset.json": "sha256:f50d57737832d101b790ade8643191cb8ca0290f35d8f9d4f179764d315675ab",
       "metadata/subject_splits.parquet": "sha256:0d139e590aeae3704dc1a24a919a5c3a722de7292c8302e52f74e3d833f2b868"
     },
     "code_metadata": "sha256:79d08f8772e9616599924aabe000eb3b4cfa36039ab7d4fbcff3dbde6fb9d119",
@@ -299,12 +285,12 @@
       "digest": "sha256:419d610d4ad7006d72a5b56a5ee555bd77a4f883b0f02760a4a504c7c2a6f622",
       "n_files": 5
     },
-    "dataset_metadata": "sha256:8fd4a1bcae72df92806ea73baf021f3a3a2b93f8e61561ba3487118b56dfc4f6",
+    "dataset_metadata": "sha256:dded573460ca17112edf208d0ca47878a6e6fbf8463bb25634eca9ccb90520b7",
     "method": "files",
     "n_files": 8,
     "subject_splits": "sha256:65c49f0b02533da6c8895e8a8a02d5f01404cb0f2f0975dd944bd01efcb6c738"
   },
-  "extracted_at": "2026-11-30T22:57:00.371828",
+  "extracted_at": "2026-12-04T17:09:59.906447",
   "layout": {
     "code_metadata_columns": {
       "code": "String",
@@ -370,10 +356,38 @@
     ],
     "shard_names_digest": "sha256:2c114b3b07d412763a8811986e29f9cd48c1b867f6dd798773686f82bf30ae29"
   },
-  "meds_summary_stats_version": "0.0.4",
+  "meds_summary_stats_version": "0.1.0",
   "per_subject": {
+    "age_years": {
+      "mean": 66.47,
+      "n": 2788,
+      "quantiles": {
+        "p1": 11.4988,
+        "p25": 56.2448,
+        "p5": 33.3791,
+        "p50": 69.393,
+        "p75": 79.0112,
+        "p95": 89.0087,
+        "p99": 90.0
+      },
+      "std": 16.91
+    },
+    "follow_up_days": {
+      "mean": 434.0,
+      "n": 2790,
+      "quantiles": {
+        "p1": 1.00977,
+        "p25": 232.339,
+        "p5": 3.68407,
+        "p50": 431.334,
+        "p75": 672.333,
+        "p95": 902.47,
+        "p99": 926.333
+      },
+      "std": 292.0
+    },
     "measurements_per_day": {
-      "mean": 36.9064,
+      "mean": 36.9,
       "n": 2790,
       "quantiles": {
         "p1": 0.235126,
@@ -384,10 +398,10 @@
         "p95": 208.945,
         "p99": 371.827
       },
-      "std": 88.7982
+      "std": 88.8
     },
     "n_events": {
-      "mean": 124.461,
+      "mean": 124.5,
       "n": 2790,
       "quantiles": {
         "p1": 16.0,
@@ -398,10 +412,10 @@
         "p95": 344.55,
         "p99": 580.1
       },
-      "std": 118.739
+      "std": 118.7
     },
     "n_measurements": {
-      "mean": 1842.08,
+      "mean": 1840.0,
       "n": 2790,
       "quantiles": {
         "p1": 127.78,
@@ -412,10 +426,10 @@
         "p95": 5739.5,
         "p99": 13146.5
       },
-      "std": 2930.46
+      "std": 2930.0
     },
     "n_unique_codes": {
-      "mean": 218.918,
+      "mean": 218.9,
       "n": 2790,
       "quantiles": {
         "p1": 86.89,
@@ -426,10 +440,10 @@
         "p95": 316.0,
         "p99": 359.22
       },
-      "std": 56.9812
+      "std": 57.0
     },
     "span_days": {
-      "mean": 24743.0,
+      "mean": 24740.0,
       "n": 2790,
       "quantiles": {
         "p1": 4191.61,
@@ -440,7 +454,7 @@
         "p95": 32875.2,
         "p99": 41687.5
       },
-      "std": 6720.13
+      "std": 6720.0
     }
   },
   "splits": {
@@ -463,7 +477,7 @@
     "n_subjects_in_splits_without_data": 0,
     "present": true
   },
-  "stats_schema_version": 2,
+  "stats_schema_version": 3,
   "time": {
     "by_year": {
       "1881": {
